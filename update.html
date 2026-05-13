@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Updates - MyApp Store 3.0</title>
+<link rel="icon" type="image/jpeg" href="lobo.jpeg">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  margin: 0;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+body.dark {
+  background: #0c0d14;
+  color: #f0f0ff;
+}
+
+/* Sidebar */
+nav {
+  width: 240px;
+  background: #1d1d1f;
+  color: white;
+  height: 100vh;
+  padding: 30px 20px;
+  position: fixed;
+}
+nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+nav a:hover, nav a.active { background: #0071e3; }
+
+/* Main */
+main {
+  margin-left: 240px;
+  flex: 1;
+  padding: 40px 50px;
+  overflow-y: auto;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+h1 { font-size: 32px; font-weight: 600; }
+
+#updatesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.update-card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: background 0.3s;
+}
+body.dark .update-card { background: #1f2233; }
+.update-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+.update-info { flex: 1; }
+.update-info b { font-size: 18px; display: block; margin-bottom: 6px; }
+.version-info { font-size: 15px; color: #666; margin-bottom: 8px; }
+body.dark .version-info { color: #aaa; }
+
+button {
+  background: #ff9500;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+body.dark .modal-content { background: #1f2233; color: white; }
+.progress-container {
+  margin: 25px 0;
+  background: #eee;
+  height: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+body.dark .progress-container { background: #333; }
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0071e3, #00c2ff);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 900px) {
+  body { overflow-x: hidden; }
+  nav {
+    position: fixed;
+    top: 0;
+    left: -250px; /* hide by default */
+    width: 220px;
+    height: 100%;
+    z-index: 2000;
+    flex-direction: column;
+    padding: 40px 20px 20px;
+    transition: left 0.3s ease-in-out;
+  }
+  nav.active { left: 0; }
+  nav .logo { text-align: center; margin-bottom: 20px; }
+
+  main {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 40px 20px;
+  }
+  .hero img { width: 100%; max-width: 350px; height: auto; margin: 0 auto; }
+
+  #apps { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+
+  .top-bar h1 { font-size: 24px; }
+  .top-bar button { padding: 6px 12px; font-size: 13px; }
+
+  /* Hamburger Button */
+  #hamburger {
+    display: inline-block;
+    font-size: 28px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: inherit;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">MyApp Store</div>
+  <a href="index.html">Discover</a>
+  <a href="arcade.html">Arcade</a>
+  <a href="create.html">Create</a>
+  <a href="play.html">Play</a>
+  <a href="dev.html">Develop</a>
+  <a href="cat.html">Categories</a>
+  <a href="update.html" class="active">Updates <span id="updateDot" style="display:none;">●</span></a>
+</nav>
+
+<main>
+<div class="top-bar">
+    <button id="hamburger" onclick="toggleSidebar()">☰</button>
+    <h1>Available Updates</h1>
+    <button id="darkToggle">🌙 Dark Mode</button>
+  </div>
+  <div id="updatesContainer"></div>
+</main>
+
+<!-- Update Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle">Updating...</h2>
+    <p id="modalText">Please wait</p>
+    <div class="progress-container">
+      <div id="progress" class="progress-bar"></div>
+    </div>
+    <p id="progressText" style="margin-top:10px;">0%</p>
+  </div>
+</div>
+
+<script>
+// Persistent Dark Mode
+function applyDarkMode() {
+  const isDark = localStorage.getItem("darkMode") === "true";
+  if (isDark) document.body.classList.add("dark");
+}
+
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("darkMode", isDark);
+  document.getElementById("darkToggle").textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+// Load installed apps
+let installed = JSON.parse(localStorage.getItem("installedApps") || "{}");
+
+// Load and show updates
+function loadUpdates() {
+  fetch("apps.json")
+    .then(r => r.json())
+    .then(apps => {
+      const container = document.getElementById("updatesContainer");
+      container.innerHTML = "";
+      const updates = apps.filter(app => installed[app.name] && installed[app.name] !== app.version);
+
+      if (updates.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:#666; padding:40px;">All apps are up to date! ✓</p>`;
+        return;
+      }
+
+      updates.forEach(app => {
+        let div = document.createElement("div");
+        div.className = "update-card";
+        div.innerHTML = `
+          <img src="${app.image || 'https://picsum.photos/id/1015/300/300'}" alt="${app.name}">
+          <div class="update-info">
+            <b>${app.name}</b>
+            <div class="version-info">
+              Current: ${installed[app.name]} → New: ${app.version}
+            </div>
+            <p style="font-size:14px; color:#555;">${app.description || "A powerful app."}</p>
+          </div>
+          <button>Update</button>
+        `;
+        div.querySelector("button").onclick = () => updateApp(app, div);
+        container.appendChild(div);
+      });
+    })
+    .catch(() => {
+      document.getElementById("updatesContainer").innerHTML = "<p>Error loading updates.</p>";
+    });
+}
+
+// Realistic update with progress bar
+function updateApp(app, card) {
+  const modal = document.getElementById("modal");
+  const title = document.getElementById("modalTitle");
+  const text = document.getElementById("modalText");
+  const progressEl = document.getElementById("progress");
+  const progressText = document.getElementById("progressText");
+
+  title.textContent = `Updating ${app.name}`;
+  text.textContent = "Downloading update...";
+  progressEl.style.width = "0%";
+  progressText.textContent = "0%";
+  modal.style.display = "flex";
+
+  let percent = 0;
+  const interval = setInterval(() => {
+    percent += Math.random() * 9 + 5;
+    if (percent > 100) percent = 100;
+
+    progressEl.style.width = percent + "%";
+    progressText.textContent = Math.floor(percent) + "%";
+
+    if (percent > 70) text.textContent = "Installing update...";
+
+    if (percent >= 100) {
+      clearInterval(interval);
+      installed[app.name] = app.version;
+      localStorage.setItem("installedApps", JSON.stringify(installed));
+      setTimeout(() => {
+        modal.style.display = "none";
+        loadUpdates();
+      }, 800);
+    }
+  }, 220);
+}
+
+// Dark Mode Toggle
+document.getElementById("darkToggle").addEventListener("click", toggleDarkMode);
+
+// Initialize
+applyDarkMode();
+loadUpdates();
+</script>
+<footer style="text-align:center; padding:20px; font-size:13px; color:#888; margin-left:240px;">
+  &copy; technoGod/Cosmos.inc — All rights reserved.
+</footer>
+</body>
+</html>

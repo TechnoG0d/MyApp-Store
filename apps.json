@@ -1,0 +1,183 @@
+[
+{
+  "name": "Eidos.ai",
+  "file": "https://eidos.cookbros.workers.dev/index.html",
+  "version": "3.0.3",
+  "plans": ["Free", "Pro", "Enterprise"],
+  "price": "Free",
+  "image": "https://eidos.cookbros.workers.dev/apple-touch-icon.png",
+  "description": "The official all-in-one platform by Eidos.ai. Access everything in one powerful workspace.",
+  "developer": "Eidos.ai"
+}
+,
+  {
+    "name": "Video Generator",
+    "file": "eidos-app/video.html",
+    "version": "2.1.1",
+    "plans": ["Free", "Pro"],
+    "price": "Pro",
+    "image": "images/video-generator.png",
+    "description": "Create stunning AI videos from text prompts in minutes.",
+    "developer": "Eidos.ai"
+  },
+  {
+    "name": "Video Enhancer",
+    "file": "3d.html",
+    "version": "2.1.1",
+    "plans": ["Pro"],
+    "price": "Premium",
+    "image": "images/video-enhancer.png",
+    "description": "Upscale, stabilize, and enhance your videos with advanced AI.",
+    "developer": "Eidos.ai"
+  },
+  {
+    "name": "Chatgpt",
+    "file": "Applications/chatgpt.com",
+    "version": "2.4.1x",
+    "plans": ["Free", "Pro"],
+    "price": "Pro",
+    "image": "images/image-maker.png",
+    "description": "Powerful AI image generation and editing tool.",
+    "developer": "Eidos.ai"
+  },
+  {
+    "name": "Audio Editor",
+    "file": "audio.html",
+    "version": "2.4",
+    "plans": ["Free"],
+    "price": "Free",
+    "image": "images/audio-editor.png",
+    "description": "Professional audio editing with AI noise removal and enhancement.",
+    "developer": "SoundWave Studio"
+  },
+  {
+    "name": "Game Hub",
+    "file": "games.html",
+    "version": "4.3",
+    "plans": ["Pro"],
+    "price": "Pro",
+    "image": "eidos-app/favicon-16x16.png",
+    "description": "Discover and play premium games powered by Eidos.ai.",
+    "developer": "Eidos.ai"
+  },
+  {
+    "name": "Chat Bot",
+    "file": "chat.html",
+    "version": "14.2.6",
+    "plans": ["Free", "Pro"],
+    "price": "Pro",
+    "image": "images/chat-bot.png",
+    "description": "Advanced AI chatbot with memory and multimodal capabilities.",
+    "developer": "Eidos.ai"
+  },
+  {
+    "name": "Music Maker",
+    "file": "music.html",
+    "version": "3.0",
+    "plans": ["Free", "Pro"],
+    "price": "Pro",
+    "image": "images/music-maker.png",
+    "description": "Create original music with AI assistance.",
+    "developer": "MelodyForge"
+  },
+  {
+    "name": "Photo Editor",
+    "file": "photo.html",
+    "version": "2.3",
+    "plans": ["Free", "Pro"],
+    "price": "Pro",
+    "image": "images/photo-editor.png",
+    "description": "Professional photo editing suite with AI tools.",
+    "developer": "PixelCraft"
+  },
+  {
+    "name": "Notes Plus",
+    "file": "notes.html",
+    "version": "12.9",
+    "plans": ["Free"],
+    "price": "Free",
+    "image": "images/notes-plus.png",
+    "description": "Smart note-taking app with powerful organization features.",
+    "developer": "MemoLab"
+  },
+  {
+    "name": "Screen Recorder",
+    "file": "recorder.html",
+    "version": "1.8.2",
+    "plans": ["Free"],
+    "price": "Free",
+    "image": "images/screen-recorder.png",
+    "description": "Lightweight screen recorder with editing tools and cloud upload.",
+    "developer": "CapturePro"
+  },
+  {
+    "name": "PDF Converter",
+    "file": "pdf.html",
+    "version": "3.5.0",
+    "plans": ["Free"],
+    "price": "Free",
+    "image": "images/pdf-converter.png",
+    "description": "Convert documents to PDF and back with high accuracy.",
+    "developer": "DocTools"
+  },
+  {
+    "name": "Weather Pro",
+    "file": "weather.html",
+    "version": "2.2.1",
+    "plans": ["Free"],
+    "price": "Free",
+    "image": "images/weather-pro.png",
+    "description": "Beautiful weather app with accurate forecasts and radar.",
+    "developer": "SkyCast"
+  },
+  {
+    "name": "Translator",
+    "file": "translate.html",
+    "version": "4.1.3",
+    "plans": ["Free", "Pro"],
+    "price": "Pro",
+    "image": "images/translator.png",
+    "description": "Real-time translation in over 100 languages with voice support.",
+    "developer": "LinguaAI"
+  },
+  {
+    "name": "Password Vault",
+    "file": "https://proud-sea-5d18.cookbros.workers.dev//index.html",
+    "version": "1.9.4",
+    "plans": ["Free"],
+    "price": "Free",
+    "image": "images/password-vault.png",
+    "description": "Secure password manager with autofill and breach alerts.",
+    "developer": "SecureLock"
+  },
+  {
+    "name": "lexam",
+    "file": "https://tight-star-a877.cookbros.workers.dev/index.html",
+    "version": "2.7.1",
+    "plans": ["Free", "Pro"],
+    "price": "Pro",
+    "image": "https://tight-star-a877.cookbros.workers.dev/lex.png",
+    "description": "Buy, watch, play games, and more.",
+    "developer": "Lex.org"
+  },
+  {
+    "name": "Fitness Coach",
+    "file": "fitness.html",
+    "version": "3.1.2",
+    "plans": ["Pro"],
+    "price": "Premium",
+    "image": "images/fitness-coach.png",
+    "description": "Personal AI fitness coach with workout plans and progress tracking.",
+    "developer": "Vitality Labs"
+  },
+  {
+    "name": "wayne",
+    "file": "https://broad-surf-d203.cookbros.workers.dev/index.html",
+    "version": "7.5",
+    "plans": ["pro"],
+    "price": "premim",
+    "image": "images/calendar-plus.png",
+    "description": "Buy, play, and more on waynezom.",
+    "developer": "Wayne.com"
+  }
+]

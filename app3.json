@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Pixel Quest",
+    "file": "games/pixel-quest.html",
+    "version": "1.4.2",
+    "plans": ["Pro"],
+    "image": "images/pixel-quest.png",
+    "description": "Beautiful retro-style pixel adventure game with procedurally generated worlds and epic boss battles.",
+    "developer": "RetroPixel Games"
+  },
+  {
+    "name": "Ghostchat",
+    "file": "https://divine-meadow-508b.cookbros.workers.dev//index.html",
+    "version": "2.3.1",
+    "plans": ["Pro"],
+    "image": "https://divine-meadow-508b.cookbros.workers.dev//favico.png",
+    "description": "High-speed endless flyer with stunning visuals, power-ups, and global leaderboards.",
+    "developer": "Velocity Studio"
+  },
+  {
+    "name": "Puzzle Realm",
+    "file": "games/puzzle-realm.html",
+    "version": "3.0.5",
+    "plans": ["Pro"],
+    "image": "images/puzzle-realm.png",
+    "description": "Relaxing yet challenging puzzle game with hundreds of hand-crafted levels and daily challenges.",
+    "developer": "MindGem"
+  },
+  {
+    "name": "Battle Arena",
+    "file": "games/battle-arena.html",
+    "version": "1.8.0",
+    "plans": ["Pro"],
+    "image": "images/battle-arena.png",
+    "description": "Fast-paced multiplayer arena battles with customizable characters and exciting game modes.",
+    "developer": "ArenaForge"
+  },
+  {
+    "name": "Donal Trump Triva",
+    "file": "https://flat-smoke-2634.cookbros.workers.dev/index.html",
+    "version": "2.1.7",
+    "plans": ["Free"],
+    "image": "https://flat-smoke-2634.cookbros.workers.dev//favicon3.png",
+    "description": "Rhythm-based endless runner synced to your favorite music.",
+    "developer": "BeatForge"
+  },
+  {
+    "name": "Monster Collector",
+    "file": "games/monster-collector.html",
+    "version": "4.2.3",
+    "plans": ["Pro"],
+    "image": "images/monster-collector.png",
+    "description": "Catch, train, and battle hundreds of unique monsters in this addictive collection game.",
+    "developer": "CreatureLabs"
+  },
+  {
+    "name": "Word Wizard",
+    "file": "games/word-wizard.html",
+    "version": "1.9.4",
+    "plans": ["Pro"],
+    "image": "images/word-wizard.png",
+    "description": "Fun and educational word puzzle game with thousands of levels and daily rewards.",
+    "developer": "LexiPlay"
+  },
+  {
+    "name": "Cosmic Defender",
+    "file": "games/cosmic-defender.html",
+    "version": "2.5.1",
+    "plans": ["Pro"],
+    "image": "images/cosmic-defender.png",
+    "description": "Classic space shooter reimagined with modern graphics and intense boss fights.",
+    "developer": "Nebula Games"
+  },
+  {
+    "name": "Idle Kingdom",
+    "file": "games/idle-kingdom.html",
+    "version": "3.1.2",
+    "plans": ["Pro"],
+    "image": "images/idle-kingdom.png",
+    "description": "Build and manage your own kingdom while progressing even when you're offline.",
+    "developer": "EmpireClick"
+  },
+  {
+    "name": "Card Legends",
+    "file": "games/card-legends.html",
+    "version": "1.6.8",
+    "plans": ["Pro"],
+    "image": "images/card-legends.png",
+    "description": "Strategic collectible card game with deep gameplay and beautiful artwork.",
+    "developer": "LegendDeck"
+  }
+]

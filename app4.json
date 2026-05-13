@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Xcode",
+    "file": "dev/xcode.html",
+    "version": "16.2",
+    "plans": ["Free"],
+    "image": "images/xcode.png",
+    "description": "Apple's powerful integrated development environment for macOS, iOS, watchOS, and tvOS.",
+    "developer": "Apple"
+  },
+  {
+    "name": "BBEdit",
+    "file": "dev/bbedit.html",
+    "version": "15.1.2",
+    "plans": ["Pro"],
+    "image": "images/bbedit.png",
+    "description": "Legendary text and code editor trusted by developers for over 30 years.",
+    "developer": "Bare Bones Software"
+  },
+  {
+    "name": "TestFlight",
+    "file": "dev/testflight.html",
+    "version": "4.0.1",
+    "plans": ["Free"],
+    "image": "images/testflight.png",
+    "description": "Beta testing made simple. Invite testers and gather feedback effortlessly.",
+    "developer": "Apple"
+  },
+  {
+    "name": "Apple Developer",
+    "file": "dev/apple-developer.html",
+    "version": "2.3.0",
+    "plans": ["Free"],
+    "image": "images/apple-developer.png",
+    "description": "Official tools, documentation, and resources for Apple platform developers.",
+    "developer": "Apple"
+  },
+  {
+    "name": "VS Code",
+    "file": "dev/vscode.html",
+    "version": "1.98.0",
+    "plans": ["Free"],
+    "image": "images/vscode.png",
+    "description": "Lightweight yet powerful code editor with excellent extensions support.",
+    "developer": "Microsoft"
+  },
+  {
+    "name": "GitHub Desktop",
+    "file": "dev/github-desktop.html",
+    "version": "3.4.1",
+    "plans": ["Free"],
+    "image": "images/github-desktop.png",
+    "description": "Simple Git and GitHub desktop client for version control.",
+    "developer": "GitHub"
+  },
+  {
+    "name": "Swift Playgrounds",
+    "file": "dev/swift-playgrounds.html",
+    "version": "4.5.2",
+    "plans": ["Free"],
+    "image": "images/swift-playgrounds.png",
+    "description": "Learn to code in Swift with interactive playgrounds.",
+    "developer": "Apple"
+  },
+  {
+    "name": "Postman",
+    "file": "dev/postman.html",
+    "version": "11.2.0",
+    "plans": ["Pro"],
+    "image": "images/postman.png",
+    "description": "The collaboration platform for API development and testing.",
+    "developer": "Postman"
+  },
+  {
+    "name": "Docker Desktop",
+    "file": "dev/docker.html",
+    "version": "4.39.0",
+    "plans": ["Pro"],
+    "image": "images/docker.png",
+    "description": "Build, ship, and run containerized applications.",
+    "developer": "Docker Inc."
+  },
+  {
+    "name": "Mercury Weather SDK",
+    "file": "dev/mercury-sdk.html",
+    "version": "2.1.4",
+    "plans": ["Pro"],
+    "image": "images/mercury-weather.png",
+    "description": "Lightning-fast weather API and developer toolkit used by top apps.",
+    "developer": "Mercury Weather"
+  }
+]

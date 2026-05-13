@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Develop - MyApp Store</title>
+<link rel="icon" type="image/jpeg" href="lobo.jpeg">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  margin: 0;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+body.dark {
+  background: #0c0d14;
+  color: #f0f0ff;
+}
+
+/* Sidebar with Search */
+nav {
+  width: 240px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(30px);
+  border-right: 1px solid #d2d2d7;
+  padding: 20px 16px;
+  height: 100vh;
+  position: fixed;
+  overflow-y: auto;
+  z-index: 2000;
+}
+body.dark nav {
+  background: rgba(30,30,36,0.95);
+  border-right-color: #333;
+}
+
+/* Search Bar */
+.search-container {
+  margin-bottom: 30px;
+  position: relative;
+}
+.search-bar {
+  width: 100%;
+  padding: 10px 36px 10px 36px;
+  border: 1px solid #c6c6c8;
+  border-radius: 10px;
+  background: #f1f1f3;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+body.dark .search-bar {
+  background: #2c2c32;
+  border-color: #555;
+  color: white;
+}
+.search-bar:focus {
+  outline: none;
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0,113,227,0.25);
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #8e8e93;
+  pointer-events: none;
+}
+.clear-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #8e8e93;
+  cursor: pointer;
+  display: none;
+}
+
+/* Logo & Navigation */
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  padding: 0 8px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  color: #1d1d1f;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 15px;
+  margin-bottom: 4px;
+  transition: background 0.2s;
+}
+body.dark nav a { color: #f0f0ff; }
+nav a:hover, nav a.active { background: #0071e3; color: white; }
+
+/* Main Content */
+main {
+  margin-left: 240px;
+  flex: 1;
+  padding: 40px 50px;
+  overflow-y: auto;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+.hero-card {
+  flex: 1;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+body.dark .hero-card { background: #1f2233; }
+.hero-card:hover { transform: scale(1.02); }
+.hero-card img { width: 100%; height: 240px; object-fit: cover; }
+.hero-content { padding: 20px; }
+.hero-content h3 { font-size: 20px; margin-bottom: 6px; }
+.hero-content p { font-size: 15px; opacity: 0.8; }
+
+.section-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 40px 0 25px;
+}
+
+#apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px;
+}
+.app {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  cursor: pointer;
+}
+body.dark .app { background: #1f2233; }
+.app:hover { transform: translateY(-4px); }
+.app img {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.app-info { flex: 1; }
+.app-info b { font-size: 16px; display: block; margin-bottom: 4px; }
+.app-info p { font-size: 13.5px; opacity: 0.75; }
+
+button {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+button.get { background: #0071e3; color: white; }
+button.pro { background: #34c759; color: white; }
+
+/* Modals */
+.modal, .payment-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content, .payment-content {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  max-width: 520px;
+  width: 92%;
+}
+body.dark .modal-content, body.dark .payment-content { background: #1f2233; color: white; }
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  body { overflow-x: hidden; }
+  nav {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 240px;
+    height: 100%;
+    z-index: 2000;
+    transition: left 0.3s ease-in-out;
+  }
+  nav.active { left: 0; }
+  main {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+  .hero {
+    flex-direction: column;
+    gap: 20px;
+  }
+  #apps { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+  #hamburger {
+    display: inline-block;
+    font-size: 28px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: inherit;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="logo">MyApp Store</div>
+  
+  <!-- Search Bar -->
+  <div class="search-container">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" class="search-bar" placeholder="Search Develop" autocomplete="off">
+    <button id="clearBtn" class="clear-btn">✕</button>
+  </div>
+
+  <a href="index.html">Discover</a>
+  <a href="arcade.html">Arcade</a>
+  <a href="create.html">Create</a>
+  <a href="play.html">Play</a>
+  <a href="dev.html" class="active">Develop</a>
+  <a href="cat.html">Categories</a>
+  <a href="update.html" id="updateLink">Updates <span id="updateDot" style="display:none;">●</span></a>
+</nav>
+
+<main>
+  <div class="top-bar" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <button id="hamburger" onclick="toggleSidebar()">☰</button>
+  </div>
+
+  <div class="hero">
+    <div class="hero-card" onclick="showSpotlightDetail(0)">
+      <img src="https://picsum.photos/id/64/600/300" alt="Spotlight">
+      <div class="hero-content">
+        <p style="color:#0071e3; font-weight:600; font-size:14px;">DEVELOPER SPOTLIGHT</p>
+        <h3>Get the Forecast Lightning Fast</h3>
+        <p>Meet the couple behind Mercury Weather.</p>
+      </div>
+    </div>
+    <div class="hero-card" onclick="showSpotlightDetail(1)">
+      <img src="https://picsum.photos/id/201/600/300" alt="Get Started">
+      <div class="hero-content">
+        <p style="color:#0071e3; font-weight:600; font-size:14px;">GET STARTED</p>
+        <h3>Code Faster With Xcode Extensions</h3>
+        <p>Enhance your coding capabilities.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="sectionTitle">Essential Apps for Developers</h2>
+  <div id="apps"></div>
+</main>
+
+<!-- Detail Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <div id="modalHeader"></div>
+    <div id="modalBody" style="padding:0 25px 30px;"></div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="payment-modal">
+  <div class="payment-content" style="padding:35px;">
+    <h2 style="text-align:center;margin-bottom:12px;">Complete Your Purchase</h2>
+    <p id="paymentAppName" style="text-align:center;font-size:21px;font-weight:600;margin:10px 0;"></p>
+    <p style="text-align:center;font-size:34px;font-weight:700;color:#34c759;margin:15px 0;">$14.99</p>
+    <p style="text-align:center;color:#555;margin-bottom:30px;">One-time purchase • Lifetime access</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:25px;">
+      <button onclick="simulatePayment()" style="padding:16px;background:#0071e3;color:white;border:none;border-radius:14px;font-size:17px;">Credit / Debit Card</button>
+      <button onclick="simulatePayment()" style="padding:16px;background:#000;color:white;border:none;border-radius:14px;font-size:17px;">Apple Pay</button>
+      <button onclick="simulatePayment()" style="padding:16px;background:#4285f4;color:white;border:none;border-radius:14px;font-size:17px;">Google Pay</button>
+    </div>
+    <button onclick="closePaymentModal()" style="width:100%;padding:14px;background:#888;color:white;border:none;border-radius:14px;">Cancel</button>
+  </div>
+</div>
+
+<script>
+// ==================== DARK MODE ====================
+function applyDarkMode() {
+  if (localStorage.getItem("darkMode") === "true") {
+    document.body.classList.add("dark");
+  }
+}
+
+// ==================== MOBILE SIDEBAR ====================
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("active");
+}
+
+// ==================== APPS DATA ====================
+let appsData = [];
+let installed = JSON.parse(localStorage.getItem("installedApps") || "{}");
+
+fetch("app4.json")
+  .then(r => r.json())
+  .then(data => {
+    appsData = data;
+    renderApps();
+  })
+  .catch(() => alert("app4.json not found."));
+
+function isProRequired(app) {
+  return app.plans && !app.plans.includes("Free");
+}
+
+function renderApps(filteredApps = appsData) {
+  const container = document.getElementById("apps");
+  container.innerHTML = "";
+
+  if (filteredApps.length === 0) {
+    container.innerHTML = `<p style="text-align:center; color:#888; padding:60px;">No apps found</p>`;
+    return;
+  }
+
+  filteredApps.forEach(app => {
+    const btnText = installed[app.name] ? "Open" : (isProRequired(app) ? "Get Pro • $14.99" : "Get");
+    const btnClass = isProRequired(app) ? "pro" : "get";
+
+    const div = document.createElement("div");
+    div.className = "app";
+    div.innerHTML = `
+      <img src="${app.image}" alt="${app.name}" onerror="this.src='https://picsum.photos/id/201/300/300'">
+      <div class="app-info">
+        <b>${app.name}</b>
+        <p>${app.description}</p>
+        <button class="${btnClass}">${btnText}</button>
+      </div>
+    `;
+
+    div.addEventListener("click", (e) => {
+      if (e.target.tagName === "BUTTON") return;
+      showAppDetail(app);
+    });
+
+    div.querySelector("button").addEventListener("click", (e) => {
+      e.stopPropagation();
+      handleButtonClick(app);
+    });
+
+    container.appendChild(div);
+  });
+}
+
+// ==================== SEARCH FUNCTIONALITY ====================
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearBtn");
+
+searchInput.addEventListener("input", () => {
+  const term = searchInput.value.toLowerCase().trim();
+  clearBtn.style.display = term ? "block" : "none";
+
+  if (!term) {
+    document.getElementById("sectionTitle").textContent = "Essential Apps for Developers";
+    renderApps(appsData);
+    return;
+  }
+
+  const filtered = appsData.filter(app =>
+    app.name.toLowerCase().includes(term) ||
+    (app.description && app.description.toLowerCase().includes(term)) ||
+    (app.developer && app.developer.toLowerCase().includes(term))
+  );
+
+  document.getElementById("sectionTitle").textContent = `Results for "${searchInput.value}"`;
+  renderApps(filtered);
+});
+
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  clearBtn.style.display = "none";
+  document.getElementById("sectionTitle").textContent = "Essential Apps for Developers";
+  renderApps(appsData);
+  searchInput.focus();
+});
+
+// ==================== MODAL & INSTALL FUNCTIONS ====================
+function showAppDetail(app) {
+  const modal = document.getElementById("modal");
+  const header = document.getElementById("modalHeader");
+  const body = document.getElementById("modalBody");
+  const isInstalled = !!installed[app.name];
+
+  header.innerHTML = `
+    <img src="${app.image}" style="width:100%; height:220px; object-fit:cover;" onerror="this.src='https://picsum.photos/id/201/300/300'">
+    <div style="padding:25px 25px 10px;">
+      <h2>${app.name}</h2>
+      <p style="opacity:0.8;">by ${app.developer}</p>
+    </div>
+  `;
+
+  let actionHTML = isInstalled
+    ? `<button onclick="uninstallApp('${app.name}')" style="background:#ff3b30;color:white;">Uninstall</button>
+       <button onclick="openApp('${app.name}')" style="background:#0071e3;color:white;">Open</button>`
+    : `<button onclick="handleInstallFromModal('${app.name}')" class="${isProRequired(app) ? 'pro' : 'get'}">
+         ${isProRequired(app) ? "Get Pro • $14.99" : "Get"}
+       </button>`;
+
+  body.innerHTML = `
+    <p><strong>Description</strong><br>${app.description}</p>
+    <div style="margin-top:30px;display:flex;gap:12px;flex-direction:column;">
+      ${actionHTML}
+      <button onclick="closeModal()" style="background:#888;color:white;">Close</button>
+    </div>
+  `;
+
+  modal.style.display = "flex";
+}
+
+document.getElementById("modal").addEventListener("click", function(e) {
+  if (e.target === this) closeModal();
+});
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+
+let currentApp = null;
+
+function handleButtonClick(app) {
+  currentApp = app;
+  if (installed[app.name]) {
+    openApp(app.name);
+  } else if (isProRequired(app)) {
+    showPaymentModal(app);
+  } else {
+    installApp(app);
+  }
+}
+
+function handleInstallFromModal(name) {
+  const app = appsData.find(a => a.name === name);
+  if (app) handleButtonClick(app);
+}
+
+function showPaymentModal(app) {
+  currentApp = app;
+  document.getElementById("paymentAppName").textContent = app.name;
+  document.getElementById("paymentModal").style.display = "flex";
+}
+
+function closePaymentModal() {
+  document.getElementById("paymentModal").style.display = "none";
+}
+
+function simulatePayment() {
+  const app = currentApp;
+  closePaymentModal();
+  const modal = document.getElementById("modal");
+  modal.style.display = "flex";
+  document.getElementById("modalHeader").innerHTML = `<h2 style="padding:30px;">Purchasing ${app.name}...</h2>`;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="padding:25px;">
+      <div style="height:10px;background:#e5e5e7;border-radius:999px;overflow:hidden;">
+        <div id="progress" style="height:100%;width:0%;background:#34c759;transition:width 0.2s linear;"></div>
+      </div>
+      <p id="progressText" style="text-align:center;margin-top:20px;color:#555;">Downloading...</p>
+    </div>
+  `;
+
+  let percent = 0;
+  const interval = setInterval(() => {
+    percent += Math.random() * 6 + 4;
+    if (percent > 100) percent = 100;
+    document.getElementById("progress").style.width = percent + "%";
+    document.getElementById("progressText").textContent = percent < 50 ? "Processing payment..." : "Downloading...";
+
+    if (percent >= 100) {
+      clearInterval(interval);
+      installed[app.name] = app.version;
+      localStorage.setItem("installedApps", JSON.stringify(installed));
+      setTimeout(() => {
+        modal.style.display = "none";
+        renderApps();
+        alert(`✅ ${app.name} installed successfully!`);
+      }, 800);
+    }
+  }, 180);
+}
+
+function installApp(app) {
+  const modal = document.getElementById("modal");
+  modal.style.display = "flex";
+  document.getElementById("modalHeader").innerHTML = `<h2 style="padding:30px;">Installing ${app.name}...</h2>`;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="padding:25px;">
+      <div style="height:10px;background:#e5e5e7;border-radius:999px;overflow:hidden;">
+        <div id="progress" style="height:100%;width:0%;background:#0071e3;transition:width 0.2s linear;"></div>
+      </div>
+      <p id="progressText" style="text-align:center;margin-top:20px;color:#555;">Downloading...</p>
+    </div>
+  `;
+
+  let percent = 0;
+  const interval = setInterval(() => {
+    percent += Math.random() * 7 + 5;
+    if (percent > 100) percent = 100;
+    document.getElementById("progress").style.width = percent + "%";
+    if (percent >= 100) {
+      clearInterval(interval);
+      installed[app.name] = app.version;
+      localStorage.setItem("installedApps", JSON.stringify(installed));
+      setTimeout(() => {
+        modal.style.display = "none";
+        renderApps();
+      }, 600);
+    }
+  }, 160);
+}
+
+function uninstallApp(name) {
+  if (confirm(`Uninstall ${name}?`)) {
+    delete installed[name];
+    localStorage.setItem("installedApps", JSON.stringify(installed));
+    closeModal();
+    renderApps();
+  }
+}
+
+function openApp(name) {
+  const app = appsData.find(a => a.name === name);
+  if (app && app.file) {
+    window.open(app.file, '_blank');
+  } else {
+    alert(`${name} opened (demo)`);
+  }
+}
+
+// Spotlight Detail (unchanged)
+function showSpotlightDetail(index) {
+  const spotlights = [
+    { title: "Get the Forecast Lightning Fast", desc: "Meet the couple behind Mercury Weather." },
+    { title: "Code Faster With Xcode Extensions", desc: "Enhance your coding capabilities with powerful extensions." }
+  ];
+  const data = spotlights[index];
+  const modal = document.getElementById("modal");
+
+  document.getElementById("modalHeader").innerHTML = `
+    <img src="https://picsum.photos/id/${index===0 ? 64 : 201}/800/400" style="width:100%;height:260px;object-fit:cover;">
+    <div style="padding:25px;">
+      <h2>${data.title}</h2>
+    </div>
+  `;
+  document.getElementById("modalBody").innerHTML = `
+    <p>${data.desc}</p>
+    <div style="margin-top:30px;">
+      <button onclick="alert('Story shared! (demo)');closeModal()" style="background:#0071e3;color:white;width:100%;padding:14px;">Share your Story</button>
+    </div>
+  `;
+  modal.style.display = "flex";
+}
+
+// Initialize
+applyDarkMode();
+renderApps();
+</script>
+<footer style="text-align:center; padding:20px; font-size:13px; color:#888; margin-left:240px;">
+  &copy; technoGod/Cosmos.inc — All rights reserved.
+</footer>
+</body>
+</html>

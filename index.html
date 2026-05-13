@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyApp Store</title>
+<link rel="icon" type="image/jpeg" href="lobo.jpeg">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  margin: 0;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+body.dark { background: #0c0d14; color: #f0f0ff; }
+
+/* Sidebar - macOS App Store Style */
+nav {
+  width: 240px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(30px);
+  border-right: 1px solid #d2d2d7;
+  padding: 20px 16px;
+  height: 100vh;
+  position: fixed;
+  overflow-y: auto;
+  z-index: 2000;
+}
+body.dark nav { 
+  background: rgba(30,30,36,0.95); 
+  border-right-color: #333; 
+}
+
+/* Search Bar in Sidebar - Exact App Store Look */
+.search-container {
+  margin-bottom: 30px;
+  position: relative;
+}
+.search-bar {
+  width: 100%;
+  padding: 10px 36px 10px 36px;
+  border: 1px solid #c6c6c8;
+  border-radius: 10px;
+  background: #f1f1f3;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+body.dark .search-bar {
+  background: #2c2c32;
+  border-color: #555;
+  color: white;
+}
+.search-bar:focus {
+  outline: none;
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0,113,227,0.25);
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #8e8e93;
+  pointer-events: none;
+}
+.clear-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #8e8e93;
+  cursor: pointer;
+  display: none;
+}
+
+/* Logo & Navigation */
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  padding: 0 8px;
+  letter-spacing: -0.5px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #1d1d1f;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-bottom: 2px;
+  transition: background 0.2s;
+}
+body.dark nav a { color: #f0f0ff; }
+nav a:hover, nav a.active { 
+  background: #0071e3; 
+  color: white; 
+}
+
+/* Main Content */
+main {
+  margin-left: 240px;
+  flex: 1;
+  padding: 40px 50px;
+  overflow-y: auto;
+}
+.hero {
+  background: linear-gradient(135deg, #ff9500, #ff2d55);
+  color: white;
+  border-radius: 22px;
+  padding: 60px 50px;
+  margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  box-shadow: 0 15px 40px rgba(255,149,0,0.25);
+}
+.hero-content h2 {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+.hero-content p {
+  font-size: 19px;
+  opacity: 0.95;
+  max-width: 520px;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 30px 0 25px;
+  letter-spacing: -0.3px;
+}
+
+#apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 32px;
+}
+.app {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+body.dark .app { background: #1f2233; }
+.app:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+.app img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.app-info {
+  padding: 16px;
+  text-align: center;
+}
+.app-info b { font-size: 16.5px; display: block; margin-bottom: 6px; }
+.plan {
+  font-size: 13px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 20px;
+  padding: 12px 0;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+button.get { background: #0071e3; color: white; }
+button.pro { background: #34c759; color: white; }
+
+/* Modals */
+.modal, .payment-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.65);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content, .payment-content {
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+  max-width: 540px;
+  width: 92%;
+}
+body.dark .modal-content, body.dark .payment-content { background: #1f2233; color: white; }
+
+/* Mobile */
+@media (max-width: 900px) {
+  nav { left: -260px; transition: left 0.3s; }
+  nav.active { left: 0; }
+  main { margin-left: 0; padding: 20px 15px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="logo">MyApp Store</div>
+  
+  <!-- App Store Style Search Bar -->
+  <div class="search-container">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" class="search-bar" placeholder="Search" autocomplete="off">
+    <button id="clearBtn" class="clear-btn">✕</button>
+  </div>
+
+  <a href="index.html" class="active">Discover</a>
+  <a href="arcade.html">Arcade</a>
+  <a href="create.html">Create</a>
+  <a href="play.html">Play</a>
+  <a href="dev.html">Develop</a>
+  <a href="cat.html">Categories</a>
+  <a href="update.html">Updates <span id="updateDot" style="display:none;">●</span></a>
+</nav>
+
+<main>
+  <div class="hero">
+    <div class="hero-content">
+      <h2>Welcome to MyApp Store</h2>
+      <p>Discover amazing apps and powerful tools. Get Pro features with a one-time purchase of $14.99.</p>
+    </div>
+    <img src="https://picsum.photos/id/1015/460/260" alt="Featured" style="border-radius:18px; box-shadow:0 15px 35px rgba(0,0,0,0.2);">
+  </div>
+
+  <h2 class="section-title" id="sectionTitle">Apps We Love</h2>
+  <div id="apps"></div>
+</main>
+
+<!-- Detail Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <div id="modalHeader"></div>
+    <div id="modalBody" style="padding:0 25px 30px;"></div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="payment-modal">
+  <div class="payment-content" style="padding:35px;">
+    <h2 style="text-align:center;margin-bottom:12px;">Complete Your Purchase</h2>
+    <p id="paymentAppName" style="text-align:center;font-size:21px;font-weight:600;margin:10px 0;"></p>
+    <p style="text-align:center;font-size:34px;font-weight:700;color:#34c759;margin:15px 0;">$14.99</p>
+    <p style="text-align:center;color:#555;margin-bottom:30px;">One-time purchase • Lifetime access</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:25px;">
+      <button onclick="simulatePayment()" style="padding:16px;background:#0071e3;color:white;border:none;border-radius:14px;font-size:17px;">Credit / Debit Card</button>
+      <button onclick="simulatePayment()" style="padding:16px;background:#000;color:white;border:none;border-radius:14px;font-size:17px;">Apple Pay</button>
+      <button onclick="simulatePayment()" style="padding:16px;background:#4285f4;color:white;border:none;border-radius:14px;font-size:17px;">Google Pay</button>
+    </div>
+    <button onclick="closePaymentModal()" style="width:100%;padding:14px;background:#888;color:white;border:none;border-radius:14px;">Cancel</button>
+  </div>
+</div>
+
+<script>
+// ==================== DARK MODE ====================
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("darkMode", isDark);
+}
+
+// ==================== MOBILE SIDEBAR ====================
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("active");
+}
+
+// ==================== APPS DATA ====================
+let appsData = [];
+let installed = JSON.parse(localStorage.getItem("installedApps") || "{}");
+
+fetch("apps.json")
+  .then(r => r.json())
+  .then(data => { 
+    appsData = data; 
+    renderApps(); 
+  })
+  .catch(() => alert("apps.json not found."));
+
+function isProRequired(app) { 
+  return app.plans && !app.plans.includes("Free"); 
+}
+
+function renderApps(filteredApps = appsData) {
+  const container = document.getElementById("apps");
+  container.innerHTML = "";
+
+  if (filteredApps.length === 0) {
+    container.innerHTML = `<p style="text-align:center; color:#888; padding:60px;">No apps found</p>`;
+    return;
+  }
+
+  filteredApps.forEach(app => {
+    const div = document.createElement("div");
+    div.className = "app";
+    div.innerHTML = `
+      <img src="${app.image}" alt="${app.name}" onerror="this.src='https://picsum.photos/id/1015/300/300'">
+      <div class="app-info">
+        <b>${app.name}</b>
+        <div class="plan" style="background:${isProRequired(app) ? '#34c759' : '#0071e3'}; color:white;">
+          ${isProRequired(app) ? 'Pro • $14.99' : 'Free'}
+        </div>
+        <small>v${app.version}</small>
+      </div>
+      <button class="${isProRequired(app) ? 'pro' : 'get'}">${installed[app.name] ? "Open" : (isProRequired(app) ? "Get Pro • $14.99" : "Get")}</button>
+    `;
+    div.addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") showAppDetail(app);
+    });
+    div.querySelector("button").addEventListener("click", (e) => {
+      e.stopPropagation();
+      handleButtonClick(app);
+    });
+    container.appendChild(div);
+  });
+}
+
+// ==================== SEARCH FUNCTIONALITY ====================
+const searchInput = document.getElementById("searchInput");
+const clearBtn = document.getElementById("clearBtn");
+
+searchInput.addEventListener("input", () => {
+  const term = searchInput.value.toLowerCase().trim();
+  clearBtn.style.display = term ? "block" : "none";
+
+  if (!term) {
+    document.getElementById("sectionTitle").textContent = "Apps We Love";
+    renderApps(appsData);
+    return;
+  }
+
+  const filtered = appsData.filter(app => 
+    app.name.toLowerCase().includes(term) ||
+    (app.description && app.description.toLowerCase().includes(term)) ||
+    (app.developer && app.developer.toLowerCase().includes(term))
+  );
+
+  document.getElementById("sectionTitle").textContent = `Results for "${searchInput.value}"`;
+  renderApps(filtered);
+});
+
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  clearBtn.style.display = "none";
+  document.getElementById("sectionTitle").textContent = "Apps We Love";
+  renderApps(appsData);
+  searchInput.focus();
+});
+
+// ==================== MODALS & INSTALL (copy your existing functions here) ====================
+let currentApp = null;
+
+function showAppDetail(app) {
+  // Paste your original showAppDetail function here
+  alert(`Opening details for ${app.name} (demo)`);
+}
+
+function handleButtonClick(app) {
+  if (installed[app.name]) {
+    openApp(app.name);
+  } else if (isProRequired(app)) {
+    showPaymentModal(app);
+  } else {
+    installApp(app);
+  }
+}
+
+function showPaymentModal(app) {
+  currentApp = app;
+  document.getElementById("paymentAppName").textContent = app.name;
+  document.getElementById("paymentModal").style.display = "flex";
+}
+
+function closePaymentModal() {
+  document.getElementById("paymentModal").style.display = "none";
+}
+
+function simulatePayment() {
+  const app = currentApp;
+  closePaymentModal();
+  alert(`✅ ${app.name} purchased and installed successfully!`);
+  installed[app.name] = app.version;
+  localStorage.setItem("installedApps", JSON.stringify(installed));
+  renderApps();
+}
+
+function installApp(app) {
+  installed[app.name] = app.version;
+  localStorage.setItem("installedApps", JSON.stringify(installed));
+  alert(`✅ ${app.name} installed!`);
+  renderApps();
+}
+
+function openApp(name) {
+  alert(`${name} opened (demo mode)`);
+}
+
+// ==================== INIT ====================
+document.getElementById("sidebar").classList.add("active"); // optional for mobile
+if (localStorage.getItem("darkMode") === "true") document.body.classList.add("dark");
+</script>
+<footer style="text-align:center; padding:20px; font-size:13px; color:#888; margin-left:240px;">
+  &copy; technoGod/Cosmos.inc — All rights reserved.
+</footer>
+</body>
+</html>

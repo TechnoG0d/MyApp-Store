@@ -1,0 +1,92 @@
+[
+  {
+    "name": "AI Writer",
+    "file": "writer.html",
+    "version": "10.5.3",
+    "plans": ["Pro"],
+    "image": "images/ai-writer.png",
+    "description": "Advanced AI writing assistant for blogs, emails, stories, and marketing content.",
+    "developer": "WordCraft AI"
+  },
+  {
+    "name": "Code Assistant",
+    "file": "code.html",
+    "version": "10.9.4",
+    "plans": ["Pro"],
+    "image": "images/code-assistant.png",
+    "description": "Intelligent coding companion that writes, debugs, and explains code in real-time.",
+    "developer": "DevForge"
+  },
+  {
+    "name": "3D Modeler",
+    "file": "3dmodel.html",
+    "version": "3.2.1",
+    "plans": ["Pro"],
+    "image": "images/3d-modeler.png",
+    "description": "Powerful 3D modeling and rendering tool with AI-assisted design.",
+    "developer": "ShapeStudio"
+  },
+  {
+    "name": "Logo Designer",
+    "file": "logo.html",
+    "version": "2.1.0",
+    "plans": ["Pro"],
+    "image": "images/logo-designer.png",
+    "description": "Instant AI logo generator with thousands of professional templates.",
+    "developer": "BrandSpark"
+  },
+  {
+    "name": "Video Editor Pro",
+    "file": "vedit.html",
+    "version": "4.0.2",
+    "plans": ["Pro"],
+    "image": "images/video-editor.png",
+    "description": "Full-featured video editor with AI effects, transitions, and color grading.",
+    "developer": "CinemaAI"
+  },
+  {
+    "name": "Mind Map",
+    "file": "mindmap.html",
+    "version": "1.7.5",
+    "plans": ["Free"],
+    "image": "images/mindmap.png",
+    "description": "Beautiful mind mapping tool for brainstorming and project planning.",
+    "developer": "IdeaFlow"
+  },
+  {
+    "name": "Voice Recorder",
+    "file": "voice.html",
+    "version": "2.8.3",
+    "plans": ["Pro"],
+    "image": "images/voice-recorder.png",
+    "description": "High-quality voice recording with transcription and AI summarization.",
+    "developer": "AudioVault"
+  },
+  {
+    "name": "Presentation Maker",
+    "file": "slides.html",
+    "version": "3.4.1",
+    "plans": ["Pro"],
+    "image": "images/presentation.png",
+    "description": "Create stunning presentations with AI design suggestions.",
+    "developer": "SlideGenius"
+  },
+  {
+    "name": "Expense Tracker",
+    "file": "expense.html",
+    "version": "2.3.0",
+    "plans": ["Free"],
+    "image": "images/expense-tracker.png",
+    "description": "Smart personal and business expense tracking with reports.",
+    "developer": "FinanceFlow"
+  },
+  {
+    "name": "Social Scheduler",
+    "file": "social.html",
+    "version": "1.5.2",
+    "plans": ["Pro"],
+    "image": "images/social-scheduler.png",
+    "description": "Schedule and manage posts across all major social platforms.",
+    "developer": "PostMaster"
+  }
+]
